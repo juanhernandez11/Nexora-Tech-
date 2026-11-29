@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 
 import './TextLoop.css';
@@ -92,7 +92,7 @@ const TextLoop = ({
     [fontSize, fontWeight, letterSpacing]
   );
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     const pathEl = pathRef.current;
     const measureEl = measureRef.current;
     if (!pathEl || !measureEl) return undefined;
