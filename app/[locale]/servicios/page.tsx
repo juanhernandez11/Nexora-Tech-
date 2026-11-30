@@ -72,7 +72,7 @@ export default function ServiciosPage({ params: { locale } }: { params: { locale
       <script id="servicios-breadcrumb-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
       <Navbar />
       <main className="flex-grow">
-        <section className="relative pt-32 pb-20 overflow-hidden">
+        <section className="relative pt-32 pb-12 sm:pb-20 overflow-hidden">
           <div className="absolute inset-0 -z-10">
             <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-brand-600/5 dark:bg-brand-600/10 rounded-full blur-3xl translate-x-1/3 -translate-y-1/4" />
           </div>

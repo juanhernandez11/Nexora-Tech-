@@ -15,7 +15,7 @@ export default function FAQ() {
   const items = faqData[locale] ?? faqData.es;
 
   return (
-    <section className="theme-surface relative overflow-hidden py-28 sm:py-36 bg-[#000]">
+    <section className="theme-surface relative overflow-hidden py-16 sm:py-28 lg:py-36 bg-[#000]">
 
       {/* Grid */}
       <div className="pointer-events-none absolute inset-0 z-0"
@@ -33,7 +33,7 @@ export default function FAQ() {
         {/* Header */}
         <div
           ref={ref}
-          className={`mb-16 text-center transition-all duration-700 ${inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}
+          className={`mb-10 sm:mb-16 text-center transition-all duration-700 ${inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}
         >
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#2997ff] mb-4">FAQ</p>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-[-0.03em] text-white leading-[1.05]">

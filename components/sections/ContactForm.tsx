@@ -51,7 +51,7 @@ export default function ContactForm() {
   const inputClass = "w-full px-4 py-3 bg-white/[0.04] border border-white/[0.08] rounded-xl text-white text-sm focus:border-[#2997ff]/60 focus:bg-white/[0.06] focus:outline-none transition-all placeholder:text-white/20";
 
   return (
-    <section id="contacto-form" className="theme-surface relative overflow-hidden py-28 sm:py-36 bg-[#000]">
+    <section id="contacto-form" className="theme-surface relative overflow-hidden py-16 sm:py-28 lg:py-36 bg-[#000]">
 
       {/* Grid */}
       <div className="pointer-events-none absolute inset-0 z-0"
@@ -142,7 +142,7 @@ export default function ContactForm() {
           </div>
 
           {/* Form card */}
-          <div className="relative rounded-2xl border border-white/[0.08] bg-white/[0.02] backdrop-blur-sm p-7 sm:p-9 overflow-hidden">
+          <div className="relative rounded-2xl border border-white/[0.08] bg-white/[0.02] backdrop-blur-sm p-5 sm:p-9 overflow-hidden">
             <BorderBeam size={180} duration={18} colorFrom="#2997ff" colorTo="#a855f7" borderWidth={1} />
 
             <h3 className="text-xl font-black tracking-[-0.03em] text-white mb-1">{t('formTitle')}</h3>

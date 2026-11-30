@@ -22,7 +22,7 @@ export default function Solutions() {
   const items = solutionsData[locale] ?? solutionsData.es;
 
   return (
-    <section id="soluciones" className="theme-surface relative overflow-hidden py-28 sm:py-36 bg-[#000] text-white">
+    <section id="soluciones" className="theme-surface relative overflow-hidden py-16 sm:py-28 lg:py-36 bg-[#000] text-white">
 
       {/* Grid background */}
       <div className="pointer-events-none absolute inset-0 z-0"
@@ -42,7 +42,7 @@ export default function Solutions() {
         {/* Header */}
         <div
           ref={ref}
-          className={`mb-20 transition-all duration-300 ${inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'}`}
+          className={`mb-12 sm:mb-20 transition-all duration-300 ${inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'}`}
         >
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div>
@@ -104,7 +104,7 @@ export default function Solutions() {
                 gradientColor={`${color.from}18`}
                 gradientSize={280}
                 gradientOpacity={1}
-                className="relative bg-[#0a0a0a] border-white/[0.08] p-7 flex flex-col justify-between min-h-[380px] rounded-2xl"
+                className="relative bg-[#0a0a0a] border-white/[0.08] p-5 sm:p-7 flex flex-col justify-between min-h-[340px] sm:min-h-[380px] rounded-2xl"
               >
                 <div>
                   {/* Icon + tag */}

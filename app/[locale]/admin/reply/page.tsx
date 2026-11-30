@@ -63,7 +63,7 @@ export default function AdminReplyPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 flex items-center justify-center px-4 py-16">
+    <div className="min-h-dvh bg-slate-950 flex items-center justify-center px-4 py-8 sm:py-16">
       <div className="w-full max-w-lg">
 
         {/* Header */}
@@ -72,14 +72,14 @@ export default function AdminReplyPage() {
             <span className="w-2 h-2 bg-brand-400 rounded-full animate-pulse" />
             <span className="text-xs font-black text-brand-400 uppercase tracking-widest">Panel Privado</span>
           </div>
-          <h1 className="font-heading text-3xl font-black text-white tracking-tighter">
+          <h1 className="font-heading text-2xl sm:text-3xl font-black text-white tracking-tighter">
             Responder a cliente
           </h1>
           <p className="text-slate-400 text-sm mt-2">Nexora Tech · Admin</p>
         </div>
 
         {/* Card */}
-        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-8 shadow-2xl">
+        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-8 shadow-2xl">
 
           {status === 'success' ? (
             <div className="text-center py-10">
@@ -98,7 +98,7 @@ export default function AdminReplyPage() {
               <p className="text-slate-400 text-sm">{errorMsg}</p>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-5">
+            <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
 
               {/* Nombre */}
               <div>
@@ -114,7 +114,7 @@ export default function AdminReplyPage() {
                     onChange={handleChange}
                     required
                     placeholder="María González"
-                    className="w-full pl-11 pr-4 py-3 bg-slate-800 border border-slate-700 rounded-xl text-white text-sm placeholder-slate-500 focus:border-brand-500 focus:outline-none transition-colors"
+                    className="w-full pl-11 pr-4 py-3 bg-slate-800 border border-slate-700 rounded-xl text-white text-base sm:text-sm placeholder-slate-500 focus:border-brand-500 focus:outline-none transition-colors"
                   />
                 </div>
               </div>
@@ -133,7 +133,7 @@ export default function AdminReplyPage() {
                     onChange={handleChange}
                     required
                     placeholder="maria@empresa.com"
-                    className="w-full pl-11 pr-4 py-3 bg-slate-800 border border-slate-700 rounded-xl text-white text-sm placeholder-slate-500 focus:border-brand-500 focus:outline-none transition-colors"
+                    className="w-full pl-11 pr-4 py-3 bg-slate-800 border border-slate-700 rounded-xl text-white text-base sm:text-sm placeholder-slate-500 focus:border-brand-500 focus:outline-none transition-colors"
                   />
                 </div>
               </div>
@@ -149,7 +149,7 @@ export default function AdminReplyPage() {
                     name="projectType"
                     value={form.projectType}
                     onChange={handleChange}
-                    className="w-full pl-11 pr-4 py-3 bg-slate-800 border border-slate-700 rounded-xl text-white text-sm focus:border-brand-500 focus:outline-none transition-colors appearance-none cursor-pointer"
+                    className="w-full pl-11 pr-4 py-3 bg-slate-800 border border-slate-700 rounded-xl text-white text-base sm:text-sm focus:border-brand-500 focus:outline-none transition-colors appearance-none cursor-pointer"
                   >
                     <option value="">Selecciona una opción...</option>
                     {PROJECT_TYPES.map(pt => (
@@ -173,7 +173,7 @@ export default function AdminReplyPage() {
                     required
                     rows={6}
                     placeholder="Hola María, revisé tu solicitud y me parece un proyecto muy interesante..."
-                    className="w-full pl-11 pr-4 py-3 bg-slate-800 border border-slate-700 rounded-xl text-white text-sm placeholder-slate-500 focus:border-brand-500 focus:outline-none transition-colors resize-none"
+                    className="w-full pl-11 pr-4 py-3 bg-slate-800 border border-slate-700 rounded-xl text-white text-base sm:text-sm placeholder-slate-500 focus:border-brand-500 focus:outline-none transition-colors resize-none"
                   />
                 </div>
               </div>
@@ -192,7 +192,7 @@ export default function AdminReplyPage() {
                     onChange={handleChange}
                     required
                     placeholder="••••••••••••"
-                    className="w-full pl-11 pr-4 py-3 bg-slate-800 border border-slate-700 rounded-xl text-white text-sm placeholder-slate-500 focus:border-brand-500 focus:outline-none transition-colors"
+                    className="w-full pl-11 pr-4 py-3 bg-slate-800 border border-slate-700 rounded-xl text-white text-base sm:text-sm placeholder-slate-500 focus:border-brand-500 focus:outline-none transition-colors"
                   />
                 </div>
               </div>

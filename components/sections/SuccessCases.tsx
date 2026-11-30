@@ -36,7 +36,7 @@ export default function SuccessCases() {
   }, [expanded]);
 
   return (
-    <section id="casos-de-exito" className="theme-surface relative overflow-hidden py-28 sm:py-36 bg-[#000]">
+    <section id="casos-de-exito" className="theme-surface relative overflow-hidden py-16 sm:py-28 lg:py-36 bg-[#000]">
 
       {/* Spotlight */}
       <Spotlight className="top-10 left-0 opacity-30" fill="#2997ff" />
@@ -54,7 +54,7 @@ export default function SuccessCases() {
         {/* Header */}
         <div
           ref={ref}
-          className={`mb-20 transition-all duration-300 ${inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'}`}
+          className={`mb-12 sm:mb-20 transition-all duration-300 ${inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'}`}
         >
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#2997ff] mb-4">Casos de éxito</p>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-[-0.03em] text-white max-w-xl leading-[1.05]">

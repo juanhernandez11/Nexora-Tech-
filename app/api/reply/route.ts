@@ -1,5 +1,43 @@
 import { NextRequest, NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
+import { timingSafeEqual } from 'crypto';
+
+// ─── Rate Limiting (en memoria) ────────────────────────────────────────────────
+const RATE_LIMIT_MAX    = 5;
+const RATE_LIMIT_WINDOW = 15 * 60 * 1000; // 15 minutos en ms
+
+interface RateEntry {
+  count: number;
+  firstRequest: number;
+}
+
+const rateLimitMap = new Map<string, RateEntry>();
+
+function getClientIp(req: NextRequest): string {
+  return (
+    req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ??
+    req.headers.get('x-real-ip') ??
+    'unknown'
+  );
+}
+
+function isRateLimited(ip: string): boolean {
+  const now   = Date.now();
+  const entry = rateLimitMap.get(ip);
+
+  if (!entry) {
+    rateLimitMap.set(ip, { count: 1, firstRequest: now });
+    return false;
+  }
+
+  if (now - entry.firstRequest > RATE_LIMIT_WINDOW) {
+    rateLimitMap.set(ip, { count: 1, firstRequest: now });
+    return false;
+  }
+
+  entry.count += 1;
+  return entry.count > RATE_LIMIT_MAX;
+}
 
 interface ReplyBody {
   clientName: string;
@@ -11,15 +49,38 @@ interface ReplyBody {
 
 export async function POST(req: NextRequest) {
   try {
+    // 1. Rate limiting por IP
+    const ip = getClientIp(req);
+    if (isRateLimited(ip)) {
+      return NextResponse.json(
+        { success: false, message: 'Too many requests. Please wait a few minutes.' },
+        { status: 429 }
+      );
+    }
+
     const body: ReplyBody = await req.json();
     const { clientName, clientEmail, projectType, replyMessage, secret } = body;
 
-    if (secret !== process.env.REPLY_SECRET) {
+    // 2. Comparación de secreto resistente a timing attacks
+    const expectedSecret = process.env.REPLY_SECRET ?? '';
+    const providedSecret = typeof secret === 'string' ? secret : '';
+    const aBuffer = Buffer.from(providedSecret);
+    const bBuffer = Buffer.from(expectedSecret);
+    const secretValid =
+      aBuffer.length === bBuffer.length &&
+      timingSafeEqual(aBuffer, bBuffer);
+
+    if (!secretValid) {
       return NextResponse.json({ success: false, message: 'Unauthorized' }, { status: 401 });
     }
 
+    // 3. Validación de campos obligatorios y longitud máxima
     if (!clientName?.trim() || !clientEmail?.trim() || !replyMessage?.trim()) {
       return NextResponse.json({ success: false, message: 'Missing required fields' }, { status: 400 });
+    }
+
+    if (clientName.length > 100 || clientEmail.length > 200 || replyMessage.length > 5000) {
+      return NextResponse.json({ success: false, message: 'Field too long' }, { status: 400 });
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

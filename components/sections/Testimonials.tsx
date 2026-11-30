@@ -13,7 +13,7 @@ export default function Testimonials() {
   const items = testimonialsData[locale] ?? testimonialsData.es;
 
   return (
-    <section className="theme-surface relative overflow-hidden py-28 sm:py-36 bg-[#000]">
+    <section className="theme-surface relative overflow-hidden py-16 sm:py-28 lg:py-36 bg-[#000]">
 
       {/* Matrix grid background */}
       <div
@@ -50,7 +50,7 @@ export default function Testimonials() {
         {/* Header */}
         <div
           ref={ref}
-          className={`mb-20 text-center transition-all duration-700 ${inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}
+          className={`mb-12 sm:mb-20 text-center transition-all duration-700 ${inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}
         >
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#2997ff] mb-4">Testimonios</p>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-[-0.03em] text-white leading-[1.05]">
@@ -72,7 +72,7 @@ export default function Testimonials() {
             return (
               <div
                 key={index}
-                className={`group relative rounded-2xl border border-white/[0.06] bg-white/[0.02] backdrop-blur-sm p-7 flex flex-col justify-between transition-all duration-300 hover:border-white/[0.12] hover:bg-white/[0.04] ${isLarge ? 'sm:row-span-1' : ''}`}
+                className={`group relative rounded-2xl border border-white/[0.06] bg-white/[0.02] backdrop-blur-sm p-5 sm:p-7 flex flex-col justify-between transition-all duration-300 hover:border-white/[0.12] hover:bg-white/[0.04] ${isLarge ? 'sm:row-span-1' : ''}`}
                 style={{ boxShadow: `0 0 0 0 ${glow}00`, transition: 'box-shadow 0.4s ease, border-color 0.3s, background 0.3s' }}
                 onMouseEnter={e => { (e.currentTarget as HTMLElement).style.boxShadow = `0 0 40px ${glow}12`; }}
                 onMouseLeave={e => { (e.currentTarget as HTMLElement).style.boxShadow = 'none'; }}

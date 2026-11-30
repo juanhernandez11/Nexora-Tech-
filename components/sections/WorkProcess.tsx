@@ -17,7 +17,7 @@ export default function WorkProcess() {
   const guaranteeIcons = [Clock, ShieldCheck, FileCheck];
 
   return (
-    <section id="proceso" className="theme-surface relative overflow-hidden py-28 sm:py-36 bg-[#000]">
+    <section id="proceso" className="theme-surface relative overflow-hidden py-16 sm:py-28 lg:py-36 bg-[#000]">
 
       {/* Grid */}
       <div className="pointer-events-none absolute inset-0 z-0"
@@ -32,7 +32,7 @@ export default function WorkProcess() {
         {/* Header */}
         <div
           ref={ref}
-          className={`mb-20 transition-all duration-300 ${inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'}`}
+          className={`mb-12 sm:mb-20 transition-all duration-300 ${inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'}`}
         >
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#2997ff] mb-4">Proceso</p>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-[-0.03em] text-white max-w-xl leading-[1.05]">
@@ -90,7 +90,7 @@ export default function WorkProcess() {
         </div>
 
         {/* Guarantees */}
-        <div className="relative rounded-2xl border border-white/[0.06] bg-white/[0.02] p-7 sm:p-8 mb-20 overflow-hidden">
+        <div className="relative rounded-2xl border border-white/[0.06] bg-white/[0.02] p-5 sm:p-8 mb-12 sm:mb-20 overflow-hidden">
           <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/30 mb-6">Garantías contractuales</p>
           <div className="grid sm:grid-cols-3 gap-6">
             {guarantees.map((g, i) => {

@@ -50,7 +50,7 @@ export default function ServicePageClient({
       />
 
       {/* Hero */}
-      <section className="relative pt-32 pb-20 overflow-hidden">
+      <section className="relative pt-12 sm:pt-20 lg:pt-32 pb-12 sm:pb-20 overflow-hidden">
         <div className="absolute inset-0 -z-10">
           <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-brand-600/5 dark:bg-brand-600/10 rounded-full blur-3xl translate-x-1/3 -translate-y-1/4" />
         </div>
@@ -99,7 +99,7 @@ export default function ServicePageClient({
       </section>
 
       {/* Contenido — Server rendered, 100% indexable */}
-      <section className="py-20 bg-[#FAFAFA] dark:bg-slate-950">
+      <section className="py-12 sm:py-20 bg-[#FAFAFA] dark:bg-slate-950">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-16">
           {page.sections.map((sec, i) => (
             <div key={i}>
@@ -145,7 +145,7 @@ export default function ServicePageClient({
       </section>
 
       {/* FAQ — accordion interactivo (client) + contenido indexable en schema */}
-      <section className="py-20 bg-[#FAFAFA] dark:bg-slate-950">
+      <section className="py-12 sm:py-20 bg-[#FAFAFA] dark:bg-slate-950">
         <div className="max-w-3xl mx-auto px-4 sm:px-6">
           <h2 className="font-heading text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mb-8 text-center">
             {labels.faq}
@@ -173,7 +173,7 @@ export default function ServicePageClient({
       </section>
 
       {/* CTA final */}
-      <section className="py-20 bg-slate-900 text-white">
+      <section className="py-12 sm:py-20 bg-slate-900 text-white">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 text-center">
           <h2 className="font-heading text-3xl sm:text-4xl font-black mb-4">{labels.ready}</h2>
           <p className="text-slate-300 text-lg mb-8">{labels.cta}</p>
