@@ -261,7 +261,7 @@ export default function HeroIntroReveal({
       </div>
 
       {/* TextLoop ribbon */}
-      <div className="hir-textloop absolute -bottom-8 left-0 right-0 z-10 w-full pointer-events-none">
+      <div className="hir-textloop absolute bottom-4 sm:-bottom-8 left-0 right-0 z-10 w-full pointer-events-none">
         <TextLoop
           text={t('loopText')}
           shape="wave"
